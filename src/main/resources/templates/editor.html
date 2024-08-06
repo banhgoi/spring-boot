@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CKEditor Example</title>
+    <script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script>
+    <style>
+        .ck-editor__editable_inline {
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body>
+<form id="contentForm" action="/saveContent" method="post">
+    <textarea name="content" id="editor"></textarea>
+    <button type="submit">Save</button>
+</form>
+
+<script>
+    ClassicEditor
+        .create(document.querySelector('#editor'), {
+            toolbar: {
+                items: [
+                    'heading', '|',
+                    'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'alignment', '|',
+                    'fontColor', 'fontBackgroundColor', '|',
+                    'insertImage', 'imageUpload', '|',
+                    'undo', 'redo'
+                ]
+            },
+            image: {
+                toolbar: [
+                    'imageTextAlternative', 'imageStyle:full', 'imageStyle:side'
+                ]
+            },
+            simpleUpload: {
+                // The URL that the images are uploaded to.
+                uploadUrl: '/upload/image'
+            }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+</script>
+</body>
+</html>
